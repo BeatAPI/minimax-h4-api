@@ -1,4 +1,8 @@
-# MiniMax H4 / Hailuo 4 API — Python, Node.js & cURL Client + Examples (by BeatAPI)
+<p align="center">
+  <img src="assets/banner.svg" alt="MiniMax H4 / Hailuo 4 API Starter Kit by BeatAPI" width="100%" />
+</p>
+
+# MiniMax H4 / Hailuo 4 API — Python, Node.js, TypeScript & cURL Client (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/minimax-h4-api/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/minimax-h4-api/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/BeatAPI/minimax-h4-api?style=flat-square&color=1258ff)](https://github.com/BeatAPI/minimax-h4-api/releases)
@@ -18,11 +22,11 @@ Zero-dependency **Python 3**, **Node.js 20+**, and **cURL** starter kit plus a l
 
 ```mermaid
 flowchart LR
-  A["Python / Node.js / cURL App"] --> B["BeatAPI MiniMax H4 Starter Client"]
+  A["Python / Node.js / TypeScript / cURL App"] --> B["BeatAPI MiniMax H4 Starter Client"]
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=minimax-h3"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -34,6 +38,8 @@ flowchart LR
 - [`examples/image_to_video.py`](examples/image_to_video.py) — Animate a first frame into video.
 - [`examples/reference_to_video.py`](examples/reference_to_video.py) — Reference-guided video generation.
 - [`node/quickstart.mjs`](node/quickstart.mjs) & [`node/poll.mjs`](node/poll.mjs) — Zero-dependency Node.js 20+ ESM scripts.
+- [`typescript/client.ts`](typescript/client.ts) — Strictly typed zero-dependency TypeScript client for Next.js, Express, and Workers.
+- [`examples/webhook_handler.mjs`](examples/webhook_handler.mjs) — Production webhook receiver for `callback_url` async delivery.
 - [`curl/examples.sh`](curl/examples.sh) — Direct REST cURL commands with `Idempotency-Key`.
 - [`scripts/estimate-cost.mjs`](scripts/estimate-cost.mjs) — Offline USD cost estimator (no API key needed).
 
@@ -132,6 +138,23 @@ To switch models—including moving to a new release on Day 0 without touching c
 BEATAPI_MODEL=minimax-h3-normal python3 examples/text_to_video.py
 ```
 
+## Production Prompt & Workflow Cookbook (MiniMax H3 / H4 Watchlist)
+
+Live `minimax-h3` is BeatAPI's **highest-margin high-volume video engine**, starting at **$0.02/sec (480p)** and scaling to native **2K ($0.05/sec)**:
+
+### Recipe 1: Ultra-Low-Cost Social & Ad Variant Scaling
+- Generate 10 distinct 8-second creative hooks at 768p (**$0.24 each / $2.40 total**):
+  > *"Fast-paced tabletop commercial shot of sparkling yuzu tonic pouring over crystal ice cubes in sunlit glassware, crisp fizz and upbeat motion blur."*
+
+### Recipe 2: Native 2K Hero Shots (15s Ceiling)
+- Keep `duration <= 15` when selecting `resolution: "2K"` (**$0.05/sec**, `$0.40` per 8s clip):
+  > *"Aerial twilight orbit around a glass Nordic cabin glowing warmly amidst snow-covered pines, subtle aurora shimmer overhead, 2K sharp micro-detail."*
+
+### Recipe 3: Tiered Model Selection Across the H3 Family
+- `minimax-h3-fast`: fastest turnaround for interactive apps & chatbots.
+- `minimax-h3` / `minimax-h3-normal`: balanced daily production default.
+- `minimax-h3-max`: highest cinematic detail for flagship brand deliverables.
+
 ## Live Gateway Contract & Practical Notes
 
 - **Gateway Base URL:** `https://api.beatapi.io`
@@ -172,8 +195,8 @@ Yes. Live `minimax-h3` accepts up to **9 reference images**, **3 reference video
 ### 5. Do I get charged if a generation fails or hits content moderation?
 No. BeatAPI automatically refunds 100% of the task charge when a job ends in `failed` or `canceled` status, and every `POST` request includes an `Idempotency-Key` to prevent duplicate billing on network retries.
 
-### 6. Do I need to install third-party SDKs to run the Python or Node.js examples?
-No. Both the Python 3 scripts (`urllib.request`) and Node.js 20+ scripts (native `fetch`) use zero external packages, so you can clone the repo and run them immediately.
+### 6. Do I need to install third-party SDKs to run the Python, Node.js, or TypeScript examples?
+No. The Python 3 scripts (`urllib.request`), Node.js 20+ scripts (native `fetch`), and strict TypeScript client all use zero external runtime packages, so you can clone the repo and integrate immediately.
 
 ## Running Tests
 
